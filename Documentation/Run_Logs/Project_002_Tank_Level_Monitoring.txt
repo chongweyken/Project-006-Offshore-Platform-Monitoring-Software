@@ -1,0 +1,30 @@
+=== LT-201 EVENT LOG (simulated) ===
+t =  4.17 h  LOW-LOW   ON   level =   9.9 %  volume =  2.80 m3
+t =  4.48 h  LOW-LOW   OFF  level =  11.0 %  volume =  3.11 m3
+t =  3.94 h  LOW       ON   level =  20.0 %  volume =  5.65 m3
+t =  5.00 h  LOW       OFF  level =  21.0 %  volume =  5.94 m3
+t =  0.67 h  PUMP RUN  ON   level =  29.9 %  volume =  8.47 m3
+t =  2.47 h  PUMP RUN  OFF  level =  80.1 %  volume = 22.64 m3
+t =  4.25 h  PUMP RUN  ON   level =   5.9 %  volume =  1.68 m3
+=== SUMMARY ===
+Tank volume (usable)      : 28.274 m3  (area 7.0686 m2, max level 4.00 m)
+Pump starts               : 2
+Pump running hours        : 3.55 h
+Min / max level (true)    : 5.7 % / 80.2 %
+Time in LOW-LOW / LOW     : 0.31 h / 1.06 h
+Time in HIGH / HIGH-HIGH  : 0.00 h / 0.00 h
+Volume pumped in          : 71.00 m3
+Volume consumed           : 74.02 m3
+=== VERIFICATION ===
+PASS : T1 echo time 11.6475 ms at 20 degC -> 2.000 m
+PASS : T2 usable volume = pi*1.5^2*4 = 28.274 m3
+PASS : T3 mass balance error < 1e-6 m3 (no clamping)
+PASS : T4 compensated, filtered level RMS error < 0.5 %
+PASS : T5 pump only STARTS when level <= start setpoint
+PASS : T6 pump never runs while unavailable or HH
+PASS : T7 LOW-LOW alarm occurs during pump outage
+RMS level error  compensated+filtered = 0.132 %   uncompensated = 2.166 %
+Mass-balance residual = 4.31e-14 m3, clamp events = 0
+STAGE 2 VERIFICATION: ALL TESTS PASSED
+Saved: Screenshots/Stage2_Tank_Level_Trend.png
+Saved: Data/stage2_tank_level_log.csv

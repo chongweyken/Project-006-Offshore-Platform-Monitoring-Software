@@ -1,0 +1,6 @@
+# Versions below are the ones the code was tested with (Python 3.12). Newer versions will usually work.
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+streamlit>=1.40
+pytest>=8.0

@@ -1,0 +1,51 @@
+
+=== A. AUTO mode, DRAIN duty (start 70 %, stop 30 %) ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 AUTO     50.0     0    0        1    0   0     0 |       0 STOPPED          
+   1 AUTO     69.9     0    0        1    0   0     0 |       0 STOPPED          
+   2 AUTO     70.0     0    0        1    0   0     0 |       1 RUNNING          
+   3 AUTO     60.0     0    0        1    0   1     0 |       1 RUNNING          
+   4 AUTO     40.0     0    0        1    0   1     0 |       1 RUNNING          
+   5 AUTO     30.0     0    0        1    0   1     0 |       0 STOPPED          
+   6 AUTO     45.0     0    0        1    0   0     0 |       0 STOPPED          
+
+=== B. MANUAL mode: START / STOP push-buttons with seal-in ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 MANUAL   50.0     0    0        1    0   0     0 |       0 STOPPED          
+   1 MANUAL   50.0     1    0        1    0   0     0 |       1 RUNNING          
+   2 MANUAL   50.0     0    0        1    0   1     0 |       1 RUNNING          
+   3 MANUAL   50.0     0    1        1    0   1     0 |       0 STOPPED          
+   4 MANUAL   50.0     0    0        1    0   0     0 |       0 STOPPED          
+
+=== C. Motor overload trip, latch and reset ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 AUTO     75.0     0    0        1    0   0     0 |       1 RUNNING          
+   1 AUTO     75.0     0    0        1    0   1     0 |       1 RUNNING          
+   2 AUTO     75.0     0    0        1    1   1     0 |       0 FAULT            MOTOR OVERLOAD
+   3 AUTO     75.0     0    0        1    0   0     0 |       0 FAULT            MOTOR OVERLOAD
+   4 AUTO     75.0     0    0        1    1   0     1 |       0 FAULT            MOTOR OVERLOAD
+   5 AUTO     75.0     0    0        1    0   0     1 |       1 RUNNING          
+   6 AUTO     75.0     0    0        1    0   1     0 |       1 RUNNING          
+
+=== D. Emergency stop: loop opens, latches, needs RESET before restart ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 AUTO     75.0     0    0        1    0   0     0 |       1 RUNNING          
+   1 AUTO     75.0     0    0        1    0   1     0 |       1 RUNNING          
+   2 AUTO     75.0     0    0        0    0   1     0 |       0 E-STOP           
+   3 AUTO     75.0     0    0        1    0   0     0 |       0 E-STOP           
+   4 AUTO     75.0     0    0        1    0   0     1 |       1 RUNNING          
+   5 AUTO     40.0     0    0        1    0   0     0 |       1 RUNNING          
+
+=== E. Fail-to-start: run commanded but no feedback for 3 scans ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 AUTO     75.0     0    0        1    0   0     0 |       1 RUNNING          
+   1 AUTO     75.0     0    0        1    0   0     0 |       1 RUNNING          
+   2 AUTO     75.0     0    0        1    0   0     0 |       1 RUNNING          
+   3 AUTO     75.0     0    0        1    0   0     0 |       0 FAULT            FAIL TO START
+
+=== F. Dry-run interlock (level <= 10 % inhibits the pump) ===
+scan mode   level% START STOP ESTOP_OK OVLD  FB RESET | RUN_CMD STATE            FAULT
+   0 MANUAL   50.0     1    0        1    0   0     0 |       1 RUNNING          
+   1 MANUAL    9.0     0    0        1    0   1     0 |       0 LEVEL INTERLOCK  
+   2 MANUAL   12.0     0    0        1    0   0     0 |       0 LEVEL INTERLOCK  
+   3 MANUAL   16.0     1    0        1    0   0     0 |       1 RUNNING          

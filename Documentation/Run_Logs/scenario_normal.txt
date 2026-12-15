@@ -1,0 +1,6 @@
+Scenario 'normal' finished at t = 1800 s
+Historian rows: {'samples': 57600, 'events': 0}
+Alarm KPI: {'active': 0, 'unacknowledged': 0, 'total_activations': 0}
+
+Alarm / event log (oldest first):
+Total export volume: 8.87 m3

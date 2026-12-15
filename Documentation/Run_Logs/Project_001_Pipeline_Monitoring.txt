@@ -1,0 +1,31 @@
+=== PT-101 EVENT LOG (simulated) ===
+t =  197 s  HIGH-HIGH    ACTIVE    P =  90.38 bar  I = 18.462 mA
+t =  232 s  HIGH-HIGH    CLEARED   P =  88.96 bar  I = 18.233 mA
+t =  180 s  HIGH         ACTIVE    P =  80.35 bar  I = 16.856 mA
+t =  239 s  HIGH         CLEARED   P =  78.59 bar  I = 16.574 mA
+t =  405 s  LOW          ACTIVE    P =  39.47 bar  I = 10.315 mA
+t =  484 s  LOW          CLEARED   P =  41.81 bar  I = 10.690 mA
+t =  415 s  LOW-LOW      ACTIVE    P =  29.91 bar  I =  8.785 mA
+t =  476 s  LOW-LOW      CLEARED   P =  31.56 bar  I =  9.049 mA
+t =  540 s  SENSOR FAULT ACTIVE    P =    NaN bar  I =  0.000 mA
+t =  560 s  SENSOR FAULT CLEARED   P =  58.26 bar  I = 13.322 mA
+=== SUMMARY ===
+Max pressure (true)     :   93.00 bar g
+Min pressure (true)     :   23.00 bar g
+Time in HIGH alarm      :      59 s
+Time in HIGH-HIGH alarm :      35 s
+Time in LOW alarm       :      79 s
+Time in LOW-LOW alarm   :      61 s
+Sensor-fault samples    :      20
+=== VERIFICATION ===
+PASS : T1 scaling 0/25/50/75/100 bar -> 4/8/12/16/20 mA
+PASS : T2 mA -> bar round trip error < 1e-9 bar
+PASS : T3 ADC error <= 0.5 LSB on all samples
+PASS : T4 |measured - true| < 0.25 bar when healthy
+PASS : T5 wire break detected on every faulted sample
+PASS : T6 HH alarm raised during surge, L/LL during leak
+ADC resolution: 1 LSB = 0.0059 mA = 0.0366 bar
+Max |measured - true| (healthy) = 0.1968 bar
+STAGE 1 VERIFICATION: ALL TESTS PASSED
+Saved: Screenshots/Stage1_Pressure_Trend.png
+Saved: Data/stage1_pressure_log.csv

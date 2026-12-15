@@ -1,0 +1,29 @@
+=== M-301 STATUS CHANGES (simulated) ===
+t =    0.0 s  STARTING              I =  377.9 A  theta = 0.06
+t =   10.0 s  RUNNING               I =   47.8 A  theta = 0.73
+t =   91.8 s  HIGH CURRENT          I =   74.2 A  theta = 0.75
+t =  134.0 s  TRIPPED (OVERLOAD)    I =   81.7 A  theta = 1.21
+t =  312.2 s  STARTING              I =  378.3 A  theta = 0.51
+t =  322.2 s  RUNNING               I =   53.2 A  theta = 1.14
+Undervoltage samples : 200 (20.0 s)   Overvoltage samples : 0
+Frequency-out-of-window samples : 100 (10.0 s)
+Current-unbalance > 10 % samples : 200 (20.0 s)
+Peak starting current   : 377.9 A (6.00 x FLC)
+Peak running current (first run): 82.3 A
+Energy consumed         : 3.519 kWh
+=== VERIFICATION ===
+PASS : T1 rated current from P=sqrt(3)VIcos(phi) within 1 % of 63 A
+PASS : T2 power triangle  P^2 + Q^2 = S^2  (all samples)
+PASS : T3 hand check at 415 V, 62.9 A, pf 0.88: P = 39.8 kW
+PASS : T4 starting current peak between 5 and 6.5 x FLC
+PASS : T5 thermal trip occurs during sustained overload
+PASS : T6 no trip before overload begins
+PASS : T6b hot-restart lockout: restart only after cooling (theta < 0.45)
+PASS : T7 undervoltage detected during sag
+PASS : T8 frequency alarm detected during dip
+PASS : T9 current unbalance detected during phase-loss event
+Hand calc: I_rated = 62.90 A, S = 45.21 kVA, P = 39.79 kW, Q = 21.47 kvar
+First thermal trip at t = 134.0 s
+STAGE 4 VERIFICATION: ALL TESTS PASSED
+Saved: Screenshots/Stage4_Motor_Monitoring.png
+Saved: Data/stage4_motor_log.csv

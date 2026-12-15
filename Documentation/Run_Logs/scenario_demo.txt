@@ -1,0 +1,61 @@
+Scenario 'demo' finished at t = 3800 s
+Historian rows: {'samples': 121540, 'events': 53}
+Alarm KPI: {'active': 1, 'unacknowledged': 0, 'total_activations': 18}
+
+Alarm / event log (oldest first):
+  t=    770 s  LT-101-H    ACTIVATED         HIGH      value=80.6
+  t=    791 s  LT-101-H    ACKNOWLEDGED      HIGH      value=84.2
+  t=    826 s  LT-101-HH   ACTIVATED         CRITICAL  value=90.4
+  t=    847 s  LT-101-HH   ACKNOWLEDGED      CRITICAL  value=93.9
+  t=    977 s  LT-101-HH   CLEARED           CRITICAL  value=88.9
+  t=   1177 s  LT-101-H    CLEARED           HIGH      value=79.0
+  t=   1401 s  TT-101-H    ACTIVATED         MEDIUM    value=85.7
+  t=   1422 s  TT-101-H    ACKNOWLEDGED      MEDIUM    value=87.5
+  t=   1628 s  TT-101-HH   ACTIVATED         HIGH      value=95.3
+  t=   1649 s  TT-101-HH   ACKNOWLEDGED      HIGH      value=95.4
+  t=   1759 s  TT-101-HH   CLEARED           HIGH      value=93.9
+  t=   1823 s  TT-101-H    CLEARED           MEDIUM    value=83.9
+  t=   1903 s  M-301-VL    ACTIVATED         MEDIUM    value=361.3
+  t=   1903 s  M-301-FL    ACTIVATED         MEDIUM    value=49.0
+  t=   1924 s  M-301-VL    ACKNOWLEDGED      MEDIUM    value=360.9
+  t=   1924 s  M-301-FL    ACKNOWLEDGED      MEDIUM    value=49.0
+  t=   2000 s  M-301-VL    CLEARED           MEDIUM    value=414.0
+  t=   2000 s  M-301-FL    CLEARED           MEDIUM    value=50.0
+  t=   2254 s  PT-101-H    ACTIVATED         HIGH      value=87.3
+  t=   2256 s  PT-101-HH   ACTIVATED         CRITICAL  value=90.9
+  t=   2256 s  ESD-1       ACTIVATED         CRITICAL  value=1.0
+  t=   2257 s  PT-101-HH   RETURN-TO-NORMAL  CRITICAL  value=83.3
+  t=   2258 s  PT-101-H    RETURN-TO-NORMAL  HIGH      value=73.6
+  t=   2275 s  PT-101-HH   ACKNOWLEDGED      CRITICAL  value=45.3
+  t=   2275 s  PT-101-H    ACKNOWLEDGED      HIGH      value=45.3
+  t=   2275 s  ESD-1       ACKNOWLEDGED      CRITICAL  value=1.0
+  t=   2470 s  ESD-1       CLEARED           CRITICAL  value=0.0
+  t=   2700 s  PT-101-BAD  ACTIVATED         HIGH      value=1.0
+  t=   2721 s  PT-101-BAD  ACKNOWLEDGED      HIGH      value=1.0
+  t=   2760 s  PT-101-BAD  CLEARED           HIGH      value=0.0
+  t=   2922 s  GT-101-H    ACTIVATED         HIGH      value=20.1
+  t=   2943 s  GT-101-H    ACKNOWLEDGED      HIGH      value=29.5
+  t=   2995 s  GT-101-HH   ACTIVATED         CRITICAL  value=40.1
+  t=   2995 s  ESD-1       ACTIVATED         CRITICAL  value=1.0
+  t=   3015 s  GT-101-HH   RETURN-TO-NORMAL  CRITICAL  value=37.9
+  t=   3016 s  GT-101-HH   ACKNOWLEDGED      CRITICAL  value=37.9
+  t=   3016 s  ESD-1       ACKNOWLEDGED      CRITICAL  value=1.0
+  t=   3125 s  GT-101-H    CLEARED           HIGH      value=17.3
+  t=   3160 s  ESD-1       CLEARED           CRITICAL  value=0.0
+  t=   3255 s  M-301-IH    ACTIVATED         MEDIUM    value=77.2
+  t=   3276 s  M-301-IH    ACKNOWLEDGED      MEDIUM    value=77.0
+  t=   3304 s  M-301-IH    CLEARED           MEDIUM    value=0.0
+  t=   3304 s  M-301-TRIP  ACTIVATED         HIGH      value=1.0
+  t=   3305 s  P-301-FLT   ACTIVATED         HIGH      value=1.0
+  t=   3325 s  M-301-TRIP  ACKNOWLEDGED      HIGH      value=1.0
+  t=   3325 s  P-301-FLT   ACKNOWLEDGED      HIGH      value=1.0
+  t=   3410 s  LT-101-H    ACTIVATED         HIGH      value=80.3
+  t=   3431 s  LT-101-H    ACKNOWLEDGED      HIGH      value=82.6
+  t=   3497 s  LT-101-HH   ACTIVATED         CRITICAL  value=90.3
+  t=   3500 s  M-301-TRIP  CLEARED           HIGH      value=0.0
+  t=   3500 s  P-301-FLT   CLEARED           HIGH      value=0.0
+  t=   3518 s  LT-101-HH   ACKNOWLEDGED      CRITICAL  value=90.2
+  t=   3543 s  LT-101-HH   CLEARED           CRITICAL  value=88.9
+
+ESD reset attempts (time, accepted): [(2470.0, True), (3160.0, True)]
+Total export volume: 19.97 m3
